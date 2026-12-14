@@ -6,6 +6,21 @@ import java.util.Objects;
  * Телефон: бренд, модель, рік випуску, обсяг пам'яті, ціна, колір і діагональ екрана.
  */
 public class Phone {
+    /** Мінімальний рік випуску. */
+    public static final int MIN_YEAR = 2000;
+    /** Максимальний рік випуску. */
+    public static final int MAX_YEAR = 2030;
+    /** Мінімальний обсяг пам'яті, ГБ. */
+    public static final int MIN_MEMORY = 1;
+    /** Максимальний обсяг пам'яті, ГБ. */
+    public static final int MAX_MEMORY = 4096;
+    /** Максимальна ціна, грн. */
+    public static final double MAX_PRICE = 1_000_000;
+    /** Мінімальна діагональ екрана, дюйми. */
+    public static final double MIN_SCREEN = 1.0;
+    /** Максимальна діагональ екрана, дюйми. */
+    public static final double MAX_SCREEN = 10.0;
+
     private String brand;
     private String model;
     private int year;
@@ -14,38 +29,150 @@ public class Phone {
     private String color;
     private double screenSize;
 
+    /**
+     * Створює телефон.
+     *
+     * @param brand      бренд
+     * @param model      модель
+     * @param year       рік випуску
+     * @param memoryGb   обсяг пам'яті, ГБ
+     * @param price      ціна, грн
+     * @param color      колір
+     * @param screenSize діагональ екрана, дюйми
+     * @throws IllegalArgumentException якщо хоча б один параметр некоректний
+     */
     public Phone(String brand, String model, int year, int memoryGb, double price,
                  String color, double screenSize) {
-        this.brand = brand;
-        this.model = model;
+        setBrand(brand);
+        setModel(model);
+        setYear(year);
+        setMemoryGb(memoryGb);
+        setPrice(price);
+        setColor(color);
+        setScreenSize(screenSize);
+    }
+
+    /** @return бренд */
+    public String getBrand() {
+        return brand;
+    }
+
+    /**
+     * @param brand новий бренд
+     * @throws IllegalArgumentException якщо бренд null або порожній
+     */
+    public final void setBrand(String brand) {
+        this.brand = requireText(brand, "Бренд");
+    }
+
+    /** @return модель */
+    public String getModel() {
+        return model;
+    }
+
+    /**
+     * @param model нова модель
+     * @throws IllegalArgumentException якщо модель null або порожня
+     */
+    public final void setModel(String model) {
+        this.model = requireText(model, "Модель");
+    }
+
+    /** @return рік випуску */
+    public int getYear() {
+        return year;
+    }
+
+    /**
+     * @param year новий рік випуску
+     * @throws IllegalArgumentException якщо рік поза межами
+     */
+    public final void setYear(int year) {
+        if (year < MIN_YEAR || year > MAX_YEAR) {
+            throw new IllegalArgumentException("Рік має бути від " + MIN_YEAR + " до " + MAX_YEAR);
+        }
         this.year = year;
+    }
+
+    /** @return обсяг пам'яті, ГБ */
+    public int getMemoryGb() {
+        return memoryGb;
+    }
+
+    /**
+     * @param memoryGb новий обсяг пам'яті, ГБ
+     * @throws IllegalArgumentException якщо значення поза межами
+     */
+    public final void setMemoryGb(int memoryGb) {
+        if (memoryGb < MIN_MEMORY || memoryGb > MAX_MEMORY) {
+            throw new IllegalArgumentException(
+                    "Пам'ять має бути від " + MIN_MEMORY + " до " + MAX_MEMORY + " ГБ");
+        }
         this.memoryGb = memoryGb;
+    }
+
+    /** @return ціна, грн */
+    public double getPrice() {
+        return price;
+    }
+
+    /**
+     * @param price нова ціна, грн
+     * @throws IllegalArgumentException якщо ціна не є числом або поза межами
+     */
+    public final void setPrice(double price) {
+        if (Double.isNaN(price) || price < 0 || price > MAX_PRICE) {
+            throw new IllegalArgumentException("Ціна має бути від 0 до " + MAX_PRICE);
+        }
         this.price = price;
-        this.color = color;
+    }
+
+    /** @return колір */
+    public String getColor() {
+        return color;
+    }
+
+    /**
+     * @param color новий колір
+     * @throws IllegalArgumentException якщо колір null або порожній
+     */
+    public final void setColor(String color) {
+        this.color = requireText(color, "Колір");
+    }
+
+    /** @return діагональ екрана, дюйми */
+    public double getScreenSize() {
+        return screenSize;
+    }
+
+    /**
+     * @param screenSize нова діагональ, дюйми
+     * @throws IllegalArgumentException якщо значення не є числом або поза межами
+     */
+    public final void setScreenSize(double screenSize) {
+        if (Double.isNaN(screenSize) || screenSize < MIN_SCREEN || screenSize > MAX_SCREEN) {
+            throw new IllegalArgumentException(
+                    "Діагональ має бути від " + MIN_SCREEN + " до " + MAX_SCREEN);
+        }
         this.screenSize = screenSize;
     }
 
-    public String getBrand() { return brand; }
-    public void setBrand(String brand) { this.brand = brand; }
+    /**
+     * Перевіряє, що рядок не порожній.
+     *
+     * @param value значення
+     * @param field назва поля для повідомлення
+     * @return значення без пробілів по краях
+     * @throws IllegalArgumentException якщо рядок null або порожній
+     */
+    private static String requireText(String value, String field) {
+        if (value == null || value.trim().isEmpty()) {
+            throw new IllegalArgumentException(field + ": рядок не може бути порожнім");
+        }
+        return value.trim();
+    }
 
-    public String getModel() { return model; }
-    public void setModel(String model) { this.model = model; }
-
-    public int getYear() { return year; }
-    public void setYear(int year) { this.year = year; }
-
-    public int getMemoryGb() { return memoryGb; }
-    public void setMemoryGb(int memoryGb) { this.memoryGb = memoryGb; }
-
-    public double getPrice() { return price; }
-    public void setPrice(double price) { this.price = price; }
-
-    public String getColor() { return color; }
-    public void setColor(String color) { this.color = color; }
-
-    public double getScreenSize() { return screenSize; }
-    public void setScreenSize(double screenSize) { this.screenSize = screenSize; }
-
+    /** @return текстове подання телефону */
     @Override
     public String toString() {
         return "Phone{brand='" + brand + "', model='" + model + "', year=" + year
@@ -53,6 +180,12 @@ public class Phone {
                 + ", color='" + color + "', screenSize=" + screenSize + "}";
     }
 
+    /**
+     * Порівнює телефони за значеннями всіх полів.
+     *
+     * @param o об'єкт для порівняння
+     * @return true, якщо всі поля однакові
+     */
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
@@ -67,6 +200,7 @@ public class Phone {
                 && Objects.equals(color, phone.color);
     }
 
+    /** @return хеш-код, узгоджений з equals() */
     @Override
     public int hashCode() {
         return Objects.hash(brand, model, year, memoryGb, price, color, screenSize);
