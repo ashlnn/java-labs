@@ -26,7 +26,7 @@ public class Phone {
     private int year;
     private int memoryGb;
     private double price;
-    private String color;
+    
     private double screenSize;
 
     /**
@@ -42,7 +42,7 @@ public class Phone {
      * @throws IllegalArgumentException якщо хоча б один параметр некоректний
      */
     public Phone(String brand, String model, int year, int memoryGb, double price,
-                 String color, double screenSize) {
+                        PhoneColor color, double screenSize) {
         setBrand(brand);
         setModel(model);
         setYear(year);
@@ -60,7 +60,7 @@ public class Phone {
     /**
      * @param brand новий бренд
      * @throws IllegalArgumentException якщо бренд null або порожній
-     */
+     */private PhoneColor color;
     public final void setBrand(String brand) {
         this.brand = requireText(brand, "Бренд");
     }
@@ -128,16 +128,19 @@ public class Phone {
     }
 
     /** @return колір */
-    public String getColor() {
+        public PhoneColor getColor() {
         return color;
     }
 
-    /**
+        /**
      * @param color новий колір
-     * @throws IllegalArgumentException якщо колір null або порожній
+     * @throws IllegalArgumentException якщо колір null
      */
-    public final void setColor(String color) {
-        this.color = requireText(color, "Колір");
+    public final void setColor(PhoneColor color) {
+        if (color == null) {
+            throw new IllegalArgumentException("Колір не може бути null");
+        }
+        this.color = color;
     }
 
     /** @return діагональ екрана, дюйми */

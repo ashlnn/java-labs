@@ -15,21 +15,21 @@ class PhoneTest {
     /** Перед кожним тестом створює новий коректний телефон. */
     @BeforeEach
     void setUp() {
-        phone = new Phone("Apple", "iPhone 15", 2023, 128, 36999.0, "Black", 6.1);
+        phone = new Phone("Apple", "iPhone 15", 2023, 128, 36999.0, PhoneColor.BLACK, 6.1);
     }
 
     /** Конструктор відхиляє порожній бренд. */
     @Test
     void constructorThrowsWhenBrandIsEmpty() {
         assertThrows(IllegalArgumentException.class,
-                () -> new Phone("  ", "12", 2024, 256, 29999.0, "Black", 6.7));
+                () -> new Phone("  ", "12", 2024, 256, 29999.0, PhoneColor.BLACK, 6.7));
     }
 
     /** Конструктор відхиляє рік поза межами. */
     @Test
     void constructorThrowsWhenYearIsOutOfRange() {
         assertThrows(IllegalArgumentException.class,
-                () -> new Phone("OnePlus", "12", 1500, 256, 29999.0, "Black", 6.7));
+                () -> new Phone("OnePlus", "12", 1500, 256, 29999.0, PhoneColor.BLACK, 6.7));
     }
 
     /** Сетер відхиляє від'ємну ціну. */

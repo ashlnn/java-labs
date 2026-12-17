@@ -17,9 +17,9 @@ public class Main {
      */
     public static void main(String[] args) {
         ArrayList<Phone> phones = new ArrayList<>();
-        phones.add(new Phone("Apple", "iPhone 15", 2023, 128, 36999.0, "Black", 6.1));
-        phones.add(new Phone("Samsung", "Galaxy S24", 2024, 256, 34999.0, "Gray", 6.2));
-        phones.add(new Phone("Xiaomi", "Redmi Note 13", 2024, 128, 9999.0, "Blue", 6.67));
+        phones.add(new Phone("Apple", "iPhone 15", 2023, 128, 36999.0, PhoneColor.BLACK, 6.1));
+        phones.add(new Phone("Samsung", "Galaxy S24", 2024, 256, 34999.0, PhoneColor.GRAY, 6.2));
+        phones.add(new Phone("Xiaomi", "Redmi Note 13", 2024, 128, 9999.0, PhoneColor.BLUE, 6.67));
 
         try {
             boolean running = true;
@@ -53,7 +53,7 @@ public class Main {
         int year = readInt("Рік випуску (2000-2030): ", Phone.MIN_YEAR, Phone.MAX_YEAR);
         int memory = readInt("Пам'ять, ГБ (1-4096): ", Phone.MIN_MEMORY, Phone.MAX_MEMORY);
         double price = readDouble("Ціна (0-1000000): ", 0, Phone.MAX_PRICE);
-        String color = readString("Колір: ");
+        PhoneColor color = readColor();
         double screen = readDouble("Діагональ, дюйми (1-10): ", Phone.MIN_SCREEN, Phone.MAX_SCREEN);
 
         try {
@@ -76,6 +76,21 @@ public class Main {
         }
     }
 
+        /**
+     * Показує список кольорів і зчитує вибір за номером.
+     *
+     * @return обраний колір
+     */
+    private static PhoneColor readColor() {
+        PhoneColor[] colors = PhoneColor.values();
+        System.out.println("Колір:");
+        for (int i = 0; i < colors.length; i++) {
+            System.out.println((i + 1) + ". " + colors[i].getDisplayName());
+        }
+        int number = readInt("Оберіть номер кольору: ", 1, colors.length);
+        return colors[number - 1];
+    }
+    
     /**
      * Зчитує непорожній рядок.
      *
