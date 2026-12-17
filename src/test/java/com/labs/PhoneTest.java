@@ -81,4 +81,29 @@ class PhoneTest {
     void copyConstructorThrowsWhenNull() {
         assertThrows(IllegalArgumentException.class, () -> new Phone((Phone) null));
     }
+
+    /** Лічильник збільшується при створенні телефону. */
+    @Test
+    void counterGrowsWhenPhoneIsCreated() {
+        int before = Phone.getCount();
+        new Phone("Google", "Pixel 8", 2023, 128, 25999.0, PhoneColor.BLACK, 6.2);
+        assertEquals(before + 1, Phone.getCount());
+    }
+
+    /** Лічильник збільшується при копіюванні. */
+    @Test
+    void counterGrowsWhenPhoneIsCopied() {
+        int before = Phone.getCount();
+        new Phone(phone);
+        assertEquals(before + 1, Phone.getCount());
+    }
+
+    /** Лічильник не змінюється, якщо конструктор кинув виняток. */
+    @Test
+    void counterIsNotChangedWhenConstructorFails() {
+        int before = Phone.getCount();
+        assertThrows(IllegalArgumentException.class,
+                () -> new Phone("", "X", 2024, 128, 1.0, PhoneColor.BLACK, 6.0));
+        assertEquals(before, Phone.getCount());
+    }
 }

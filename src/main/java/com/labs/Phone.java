@@ -21,6 +21,9 @@ public class Phone {
     /** Максимальна діагональ екрана, дюйми. */
     public static final double MAX_SCREEN = 10.0;
 
+    /** Кількість створених об'єктів Phone (спільна для всього класу). */
+    private static int count = 0;
+
     private String brand;
     private String model;
     private int year;
@@ -50,6 +53,7 @@ public class Phone {
         setPrice(price);
         setColor(color);
         setScreenSize(screenSize);
+        count++;
     }
 
     /**
@@ -71,6 +75,17 @@ public class Phone {
         this.price = other.price;
         this.color = other.color;
         this.screenSize = other.screenSize;
+        count++;
+    }
+
+    /**
+     * Повертає кількість об'єктів Phone, створених за час роботи програми
+     * (враховуються і копії, створені конструктором копіювання).
+     *
+     * @return кількість створених телефонів
+     */
+    public static int getCount() {
+        return count;
     }
 
     /** @return бренд */

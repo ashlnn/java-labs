@@ -11,11 +11,13 @@ public class Main {
     private static final Scanner SC = new Scanner(System.in);
 
     /**
-     * Точка входу. Показує меню, доки користувач не обере вихід.
+     * Точка входу. Демонструє лічильник і показує меню, доки користувач не обере вихід.
      *
      * @param args не використовуються
      */
     public static void main(String[] args) {
+        demonstrateStaticCounter();
+
         ArrayList<Phone> phones = new ArrayList<>();
         phones.add(new Phone("Apple", "iPhone 15", 2023, 128, 36999.0, PhoneColor.BLACK, 6.1));
         phones.add(new Phone("Samsung", "Galaxy S24", 2024, 256, 34999.0, PhoneColor.GRAY, 6.2));
@@ -40,6 +42,24 @@ public class Main {
         } catch (NoSuchElementException e) {
             System.out.println("\nВведення закрито. Вихід з програми.");
         }
+    }
+
+    /** Демонструє роботу статичного лічильника Phone.getCount(). */
+    private static void demonstrateStaticCounter() {
+        System.out.println("\n--- Демонстрація статичного лічильника ---");
+        System.out.println("На початку створено: " + Phone.getCount());
+        Phone first = new Phone("Google", "Pixel 8", 2023, 128, 25999.0, PhoneColor.BLACK, 6.2);
+        new Phone("OnePlus", "12", 2024, 256, 29999.0, PhoneColor.GREEN, 6.82);
+        System.out.println("Після створення двох телефонів: " + Phone.getCount());
+        Phone copy = new Phone(first);
+        System.out.println("Після копіювання: " + Phone.getCount()
+                + " (копія дорівнює оригіналу: " + copy.equals(first) + ")");
+        try {
+            new Phone("", "X", 2024, 128, 1.0, PhoneColor.BLACK, 6.0);
+        } catch (IllegalArgumentException e) {
+            System.out.println("Помилка: " + e.getMessage());
+        }
+        System.out.println("Після невдалої спроби: " + Phone.getCount());
     }
 
     /**
@@ -76,7 +96,7 @@ public class Main {
         }
     }
 
-        /**
+    /**
      * Показує список кольорів і зчитує вибір за номером.
      *
      * @return обраний колір
@@ -90,7 +110,7 @@ public class Main {
         int number = readInt("Оберіть номер кольору: ", 1, colors.length);
         return colors[number - 1];
     }
-    
+
     /**
      * Зчитує непорожній рядок.
      *
