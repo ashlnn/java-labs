@@ -1,6 +1,8 @@
 package com.labs;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertNotSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -55,5 +57,28 @@ class PhoneTest {
     void oldValueIsKeptAfterFailedSetter() {
         assertThrows(IllegalArgumentException.class, () -> phone.setMemoryGb(0));
         assertEquals(128, phone.getMemoryGb());
+    }
+
+    /** Копія дорівнює оригіналу, але є окремим об'єктом. */
+    @Test
+    void copyEqualsOriginalButIsDifferentObject() {
+        Phone copy = new Phone(phone);
+        assertEquals(phone, copy);
+        assertNotSame(phone, copy);
+    }
+
+    /** Зміна копії не змінює оригінал. */
+    @Test
+    void changingCopyDoesNotChangeOriginal() {
+        Phone copy = new Phone(phone);
+        copy.setPrice(1.0);
+        assertNotEquals(phone, copy);
+        assertEquals(36999.0, phone.getPrice());
+    }
+
+    /** Копіювання null кидає виняток. */
+    @Test
+    void copyConstructorThrowsWhenNull() {
+        assertThrows(IllegalArgumentException.class, () -> new Phone((Phone) null));
     }
 }

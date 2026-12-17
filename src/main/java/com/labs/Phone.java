@@ -26,7 +26,7 @@ public class Phone {
     private int year;
     private int memoryGb;
     private double price;
-    
+    private PhoneColor color;
     private double screenSize;
 
     /**
@@ -42,7 +42,7 @@ public class Phone {
      * @throws IllegalArgumentException якщо хоча б один параметр некоректний
      */
     public Phone(String brand, String model, int year, int memoryGb, double price,
-                        PhoneColor color, double screenSize) {
+                 PhoneColor color, double screenSize) {
         setBrand(brand);
         setModel(model);
         setYear(year);
@@ -50,6 +50,27 @@ public class Phone {
         setPrice(price);
         setColor(color);
         setScreenSize(screenSize);
+    }
+
+    /**
+     * Конструктор копіювання: створює новий телефон із такими самими значеннями полів.
+     * Усі поля є незмінними типами (String, числа, enum), тому поверхневого
+     * копіювання достатньо: зміна копії не впливає на оригінал.
+     *
+     * @param other телефон, який копіюють
+     * @throws IllegalArgumentException якщо other дорівнює null
+     */
+    public Phone(Phone other) {
+        if (other == null) {
+            throw new IllegalArgumentException("Телефон для копіювання не може бути null");
+        }
+        this.brand = other.brand;
+        this.model = other.model;
+        this.year = other.year;
+        this.memoryGb = other.memoryGb;
+        this.price = other.price;
+        this.color = other.color;
+        this.screenSize = other.screenSize;
     }
 
     /** @return бренд */
@@ -60,7 +81,7 @@ public class Phone {
     /**
      * @param brand новий бренд
      * @throws IllegalArgumentException якщо бренд null або порожній
-     */private PhoneColor color;
+     */
     public final void setBrand(String brand) {
         this.brand = requireText(brand, "Бренд");
     }
@@ -85,7 +106,7 @@ public class Phone {
 
     /**
      * @param year новий рік випуску
-     * @throws IllegalArgumentException якщо рік поза межами
+     * @throws IllegalArgumentException якщо рік поза допустимими межами
      */
     public final void setYear(int year) {
         if (year < MIN_YEAR || year > MAX_YEAR) {
@@ -101,7 +122,7 @@ public class Phone {
 
     /**
      * @param memoryGb новий обсяг пам'яті, ГБ
-     * @throws IllegalArgumentException якщо значення поза межами
+     * @throws IllegalArgumentException якщо значення поза допустимими межами
      */
     public final void setMemoryGb(int memoryGb) {
         if (memoryGb < MIN_MEMORY || memoryGb > MAX_MEMORY) {
@@ -128,11 +149,11 @@ public class Phone {
     }
 
     /** @return колір */
-        public PhoneColor getColor() {
+    public PhoneColor getColor() {
         return color;
     }
 
-        /**
+    /**
      * @param color новий колір
      * @throws IllegalArgumentException якщо колір null
      */
