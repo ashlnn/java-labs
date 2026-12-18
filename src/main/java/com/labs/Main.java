@@ -1,11 +1,11 @@
 package com.labs;
 
-import java.util.List;
+import java.util.ArrayList;
 import java.util.NoSuchElementException;
 import java.util.Scanner;
 
 /**
- * Драйвер програми: консольне меню для роботи з магазином телефонів.
+ * Драйвер програми: консольне меню для роботи зі списком телефонів.
  */
 public class Main {
     private static final Scanner SC = new Scanner(System.in);
@@ -18,22 +18,20 @@ public class Main {
     public static void main(String[] args) {
         printHeader();
 
-        PhoneShop shop = new PhoneShop("Tech Store");
-        shop.addPhone(new Phone("Apple", "iPhone 15", 2023, 128, 36999.0, PhoneColor.BLACK, 6.1));
-        shop.addPhone(new Phone("Samsung", "Galaxy S24", 2024, 256, 34999.0, PhoneColor.GRAY, 6.2));
-        shop.addPhone(new Phone("Xiaomi", "Redmi Note 13", 2024, 128, 9999.0, PhoneColor.BLUE, 6.67));
+        ArrayList<Phone> phones = new ArrayList<>();
+        phones.add(new Phone("Apple", "iPhone 15", 2023, 128, 36999.0, PhoneColor.BLACK, 6.1));
+        phones.add(new Phone("Samsung", "Galaxy S24", 2024, 256, 34999.0, PhoneColor.GRAY, 6.2));
+        phones.add(new Phone("Xiaomi", "Redmi Note 13", 2024, 128, 9999.0, PhoneColor.BLUE, 6.67));
 
         try {
             boolean running = true;
             while (running) {
                 printMenu();
-                int choice = readInt("Ваш вибір: ", 1, 6);
+                int choice = readInt("Ваш вибір: ", 1, 4);
                 switch (choice) {
-                    case 1 -> createPhone(shop);
-                    case 2 -> printPhones(shop.getPhones());
-                    case 3 -> copyPhone(shop);
-                    case 4 -> searchByColor(shop);
-                    case 5 -> printStatistics(shop);
+                    case 1 -> createPhone(phones);
+                    case 2 -> printPhones(phones);
+                    case 3 -> searchByColor(phones);
                     default -> running = false;
                 }
             }
@@ -61,18 +59,16 @@ public class Main {
         System.out.println("\n=== Меню ===");
         System.out.println("1. Створити новий телефон");
         System.out.println("2. Вивести всі телефони");
-        System.out.println("3. Скопіювати телефон");
-        System.out.println("4. Пошук за кольором");
-        System.out.println("5. Статистика");
-        System.out.println("6. Завершити роботу");
+        System.out.println("3. Пошук за кольором");
+        System.out.println("4. Завершити роботу");
     }
 
     /**
-     * Зчитує дані з клавіатури та додає новий телефон до магазину.
+     * Зчитує дані з клавіатури та додає новий телефон до списку.
      *
-     * @param shop магазин
+     * @param phones список телефонів
      */
-    private static void createPhone(PhoneShop shop) {
+    private static void createPhone(ArrayList<Phone> phones) {
         String brand = readString("Бренд: ");
         String model = readString("Модель: ");
         int year = readInt("Рік випуску (2000-2030): ", Phone.MIN_YEAR, Phone.MAX_YEAR);
@@ -82,7 +78,7 @@ public class Main {
         double screen = readDouble("Діагональ, дюйми (1-10): ", Phone.MIN_SCREEN, Phone.MAX_SCREEN);
 
         try {
-            shop.addPhone(new Phone(brand, model, year, memory, price, color, screen));
+            phones.add(new Phone(brand, model, year, memory, price, color, screen));
             System.out.println("Телефон додано.");
         } catch (IllegalArgumentException e) {
             System.out.println("Помилка: " + e.getMessage());
@@ -90,43 +86,20 @@ public class Main {
     }
 
     /**
-     * Копіює телефон, обраний за номером, і додає копію до магазину.
-     *
-     * @param shop магазин
-     */
-    private static void copyPhone(PhoneShop shop) {
-        if (shop.size() == 0) {
-            System.out.println("Магазин порожній, копіювати нічого.");
-            return;
-        }
-        printPhones(shop.getPhones());
-        int number = readInt("Номер телефону для копіювання: ", 1, shop.size());
-        shop.addPhone(new Phone(shop.getPhone(number - 1)));
-        System.out.println("Копію додано.");
-    }
-
-    /**
      * Шукає телефони за кольором і виводить їх.
      *
-     * @param shop магазин
+     * @param phones список телефонів
      */
-    private static void searchByColor(PhoneShop shop) {
+    private static void searchByColor(ArrayList<Phone> phones) {
         PhoneColor color = readColor();
-        List<Phone> found = shop.findByColor(color);
+        ArrayList<Phone> found = new ArrayList<>();
+        for (Phone phone : phones) {
+            if (phone.getColor() == color) {
+                found.add(phone);
+            }
+        }
         System.out.println("Знайдено: " + found.size());
         printPhones(found);
-    }
-
-    /**
-     * Виводить статистику: кількість телефонів у магазині та їхню вартість.
-     *
-     * @param shop магазин
-     */
-    private static void printStatistics(PhoneShop shop) {
-        System.out.println("\n=== Статистика ===");
-        System.out.println("Магазин: " + shop.getName());
-        System.out.println("Телефонів у магазині: " + shop.size());
-        System.out.println("Загальна вартість: " + String.format("%.2f", shop.getTotalPrice()));
     }
 
     /**
@@ -134,7 +107,7 @@ public class Main {
      *
      * @param phones список телефонів
      */
-    private static void printPhones(List<Phone> phones) {
+    private static void printPhones(ArrayList<Phone> phones) {
         if (phones.isEmpty()) {
             System.out.println("Список порожній.");
             return;
