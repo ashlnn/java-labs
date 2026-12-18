@@ -9,72 +9,71 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 /**
- * Автотести класу {@link KeypadPhone}.
+ * Автотести класу {@link SmartPhone}.
  */
-class KeypadPhoneTest {
-    private KeypadPhone keypad;
+class SmartPhoneTest {
+    private SmartPhone smart;
 
-    /** Перед кожним тестом створює коректний кнопковий телефон. */
+    /** Перед кожним тестом створює коректний смартфон. */
     @BeforeEach
     void setUp() {
-        keypad = new KeypadPhone("Nokia", "110", 2023, 1, 999.0,
-                PhoneColor.BLACK, 1.8, 21, 30);
+        smart = new SmartPhone("Apple", "iPhone 15", 2023, 128, 36999.0,
+                PhoneColor.BLACK, 6.1, OperatingSystem.IOS, 6);
     }
 
-    /** Конструктор відхиляє некоректну кількість кнопок. */
+    /** Конструктор відхиляє некоректну оперативну пам'ять. */
     @Test
-    void constructorThrowsWhenKeysCountIsOutOfRange() {
+    void constructorThrowsWhenRamIsOutOfRange() {
         assertThrows(IllegalArgumentException.class,
-                () -> new KeypadPhone("Nokia", "110", 2023, 1, 999.0,
-                        PhoneColor.BLACK, 1.8, 5, 30));
-    }
-
-    /** Конструктор відхиляє некоректний час роботи. */
-    @Test
-    void constructorThrowsWhenBatteryDaysIsInvalid() {
-        assertThrows(IllegalArgumentException.class,
-                () -> new KeypadPhone("Nokia", "110", 2023, 1, 999.0,
-                        PhoneColor.BLACK, 1.8, 21, 0));
+                () -> new SmartPhone("Apple", "iPhone 15", 2023, 128, 36999.0,
+                        PhoneColor.BLACK, 6.1, OperatingSystem.IOS, 0));
     }
 
     /** Конструктор перевіряє й поля базового класу. */
     @Test
     void constructorThrowsWhenBaseFieldIsInvalid() {
         assertThrows(IllegalArgumentException.class,
-                () -> new KeypadPhone("", "110", 2023, 1, 999.0,
-                        PhoneColor.BLACK, 1.8, 21, 30));
+                () -> new SmartPhone("Apple", "iPhone 15", 1500, 128, 36999.0,
+                        PhoneColor.BLACK, 6.1, OperatingSystem.IOS, 6));
+    }
+
+    /** Сетер відхиляє null замість операційної системи. */
+    @Test
+    void setOperatingSystemThrowsWhenNull() {
+        assertThrows(IllegalArgumentException.class, () -> smart.setOperatingSystem(null));
     }
 
     /** Після невдалого виклику сетера старе значення зберігається. */
     @Test
-    void oldKeysCountIsKeptAfterFailedSetter() {
-        assertThrows(IllegalArgumentException.class, () -> keypad.setKeysCount(100));
-        assertEquals(21, keypad.getKeysCount());
+    void oldRamIsKeptAfterFailedSetter() {
+        assertThrows(IllegalArgumentException.class, () -> smart.setRamGb(1000));
+        assertEquals(6, smart.getRamGb());
     }
 
-    /** Кнопковий телефон повертає свій тип і свій toString(). */
+    /** Смартфон повертає свій тип і свій toString(). */
     @Test
     void typeAndToStringAreOverridden() {
-        assertEquals("Keypad phone", keypad.getType());
-        assertTrue(keypad.toString().startsWith("KeypadPhone{"));
-        assertTrue(keypad.toString().contains("keysCount=21"));
+        assertEquals("Smartphone", smart.getType());
+        assertTrue(smart.toString().startsWith("SmartPhone{"));
+        assertTrue(smart.toString().contains("operatingSystem=iOS"));
     }
 
     /** equals() враховує додаткові поля. */
     @Test
     void equalsComparesExtraFields() {
-        KeypadPhone same = new KeypadPhone("Nokia", "110", 2023, 1, 999.0,
-                PhoneColor.BLACK, 1.8, 21, 30);
-        assertEquals(keypad, same);
-        assertEquals(keypad.hashCode(), same.hashCode());
-        same.setBatteryDays(10);
-        assertNotEquals(keypad, same);
+        SmartPhone same = new SmartPhone("Apple", "iPhone 15", 2023, 128, 36999.0,
+                PhoneColor.BLACK, 6.1, OperatingSystem.IOS, 6);
+        assertEquals(smart, same);
+        assertEquals(smart.hashCode(), same.hashCode());
+        same.setRamGb(8);
+        assertNotEquals(smart, same);
     }
 
-    /** Телефони різних типів не рівні. */
+    /** Смартфон можна використовувати як базовий Phone. */
     @Test
-    void differentTypesAreNotEqual() {
-        Phone plain = new Phone("Nokia", "110", 2023, 1, 999.0, PhoneColor.BLACK, 1.8);
-        assertNotEquals(plain, keypad);
+    void smartPhoneIsUsableAsPhone() {
+        Phone asBase = smart;
+        assertEquals(128, asBase.getMemoryGb());
+        assertEquals("Smartphone", asBase.getType());
     }
 }
