@@ -11,13 +11,12 @@ public class Main {
     private static final Scanner SC = new Scanner(System.in);
 
     /**
-     * Точка входу. Виводить шапку, демонструє лічильник і показує меню.
+     * Точка входу. Виводить шапку і показує меню.
      *
      * @param args не використовуються
      */
     public static void main(String[] args) {
         printHeader();
-        demonstrateStaticCounter();
 
         PhoneShop shop = new PhoneShop("Tech Store");
         shop.addPhone(new Phone("Apple", "iPhone 15", 2023, 128, 36999.0, PhoneColor.BLACK, 6.1));
@@ -49,30 +48,12 @@ public class Main {
         System.out.println("==============================================");
         System.out.println("Сумський державний університет");
         System.out.println("Кафедра комп'ютерних наук");
-        System.out.println("Практична робота №6");
+        System.out.println("Практична робота №7");
         System.out.println("Дисципліна: ООП на мові Java");
-        System.out.println("Тема: статичні члени, агрегація, enum");
+        System.out.println("Тема: наслідування, поліморфізм");
         System.out.println("Виконав: Шевченко О. С., група ІН-41/1");
         System.out.println("Предметна область: телефони");
         System.out.println("==============================================");
-    }
-
-    /** Демонструє роботу статичного лічильника Phone.getCount(). */
-    private static void demonstrateStaticCounter() {
-        System.out.println("\n--- Демонстрація статичного лічильника ---");
-        System.out.println("На початку створено: " + Phone.getCount());
-        Phone first = new Phone("Google", "Pixel 8", 2023, 128, 25999.0, PhoneColor.BLACK, 6.2);
-        new Phone("OnePlus", "12", 2024, 256, 29999.0, PhoneColor.GREEN, 6.82);
-        System.out.println("Після створення двох телефонів: " + Phone.getCount());
-        Phone copy = new Phone(first);
-        System.out.println("Після копіювання: " + Phone.getCount()
-                + " (копія дорівнює оригіналу: " + copy.equals(first) + ")");
-        try {
-            new Phone("", "X", 2024, 128, 1.0, PhoneColor.BLACK, 6.0);
-        } catch (IllegalArgumentException e) {
-            System.out.println("Помилка: " + e.getMessage());
-        }
-        System.out.println("Після невдалої спроби: " + Phone.getCount());
     }
 
     /** Виводить пункти меню. */
@@ -137,7 +118,7 @@ public class Main {
     }
 
     /**
-     * Виводить статистику: кількість телефонів у магазині, вартість і лічильник.
+     * Виводить статистику: кількість телефонів у магазині та їхню вартість.
      *
      * @param shop магазин
      */
@@ -146,7 +127,6 @@ public class Main {
         System.out.println("Магазин: " + shop.getName());
         System.out.println("Телефонів у магазині: " + shop.size());
         System.out.println("Загальна вартість: " + String.format("%.2f", shop.getTotalPrice()));
-        System.out.println("Створено об'єктів Phone (Phone.getCount()): " + Phone.getCount());
     }
 
     /**
