@@ -4,6 +4,7 @@ import java.util.Objects;
 
 /**
  * Телефон: бренд, модель, рік випуску, обсяг пам'яті, ціна, колір і діагональ екрана.
+ * Є базовим класом для {@link SmartPhone} і {@link KeypadPhone}.
  */
 public class Phone {
     /** Мінімальний рік випуску. */
@@ -196,12 +197,31 @@ public class Phone {
         return value.trim();
     }
 
+    /**
+     * Повертає назву типу телефону. Похідні класи перевизначають цей метод.
+     *
+     * @return назва типу
+     */
+    public String getType() {
+        return "Phone";
+    }
+
+    /**
+     * Повертає текст із полями базового класу. Використовується в toString()
+     * цього класу та похідних класів, щоб не дублювати код.
+     *
+     * @return поля телефону у вигляді тексту
+     */
+    protected String fieldsToString() {
+        return "brand='" + brand + "', model='" + model + "', year=" + year
+                + ", memoryGb=" + memoryGb + ", price=" + price
+                + ", color='" + color + "', screenSize=" + screenSize;
+    }
+
     /** @return текстове подання телефону */
     @Override
     public String toString() {
-        return "Phone{brand='" + brand + "', model='" + model + "', year=" + year
-                + ", memoryGb=" + memoryGb + ", price=" + price
-                + ", color='" + color + "', screenSize=" + screenSize + "}";
+        return "Phone{" + fieldsToString() + "}";
     }
 
     /**

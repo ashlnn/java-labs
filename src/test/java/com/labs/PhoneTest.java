@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNotSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -80,5 +81,17 @@ class PhoneTest {
     @Test
     void copyConstructorThrowsWhenNull() {
         assertThrows(IllegalArgumentException.class, () -> new Phone((Phone) null));
+    }
+
+    /** Базовий телефон повертає тип Phone. */
+    @Test
+    void getTypeOfBasePhone() {
+        assertEquals("Phone", phone.getType());
+    }
+
+    /** toString() базового телефону починається з Phone. */
+    @Test
+    void toStringStartsWithPhone() {
+        assertTrue(phone.toString().startsWith("Phone{"));
     }
 }
