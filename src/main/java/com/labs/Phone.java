@@ -4,6 +4,7 @@ import java.util.Objects;
 
 /**
  * Телефон: бренд, модель, рік випуску, обсяг пам'яті, ціна, колір і діагональ екрана.
+ * Є базовим класом для {@link SmartPhone} і {@link KeypadPhone}.
  */
 public class Phone {
     /** Мінімальний рік випуску. */
@@ -20,9 +21,6 @@ public class Phone {
     public static final double MIN_SCREEN = 1.0;
     /** Максимальна діагональ екрана, дюйми. */
     public static final double MAX_SCREEN = 10.0;
-
-    /** Кількість створених об'єктів Phone (спільна для всього класу). */
-    private static int count = 0;
 
     private String brand;
     private String model;
@@ -53,7 +51,6 @@ public class Phone {
         setPrice(price);
         setColor(color);
         setScreenSize(screenSize);
-        count++;
     }
 
     /**
@@ -75,17 +72,6 @@ public class Phone {
         this.price = other.price;
         this.color = other.color;
         this.screenSize = other.screenSize;
-        count++;
-    }
-
-    /**
-     * Повертає кількість об'єктів Phone, створених за час роботи програми
-     * (враховуються і копії, створені конструктором копіювання).
-     *
-     * @return кількість створених телефонів
-     */
-    public static int getCount() {
-        return count;
     }
 
     /** @return бренд */
@@ -211,12 +197,31 @@ public class Phone {
         return value.trim();
     }
 
+    /**
+     * Повертає назву типу телефону. Похідні класи перевизначають цей метод.
+     *
+     * @return назва типу
+     */
+    public String getType() {
+        return "Phone";
+    }
+
+    /**
+     * Повертає текст із полями базового класу. Використовується в toString()
+     * цього класу та похідних класів, щоб не дублювати код.
+     *
+     * @return поля телефону у вигляді тексту
+     */
+    protected String fieldsToString() {
+        return "brand='" + brand + "', model='" + model + "', year=" + year
+                + ", memoryGb=" + memoryGb + ", price=" + price
+                + ", color='" + color + "', screenSize=" + screenSize;
+    }
+
     /** @return текстове подання телефону */
     @Override
     public String toString() {
-        return "Phone{brand='" + brand + "', model='" + model + "', year=" + year
-                + ", memoryGb=" + memoryGb + ", price=" + price
-                + ", color='" + color + "', screenSize=" + screenSize + "}";
+        return "Phone{" + fieldsToString() + "}";
     }
 
     /**

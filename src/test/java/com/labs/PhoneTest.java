@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNotSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -82,28 +83,15 @@ class PhoneTest {
         assertThrows(IllegalArgumentException.class, () -> new Phone((Phone) null));
     }
 
-    /** Лічильник збільшується при створенні телефону. */
+    /** Базовий телефон повертає тип Phone. */
     @Test
-    void counterGrowsWhenPhoneIsCreated() {
-        int before = Phone.getCount();
-        new Phone("Google", "Pixel 8", 2023, 128, 25999.0, PhoneColor.BLACK, 6.2);
-        assertEquals(before + 1, Phone.getCount());
+    void getTypeOfBasePhone() {
+        assertEquals("Phone", phone.getType());
     }
 
-    /** Лічильник збільшується при копіюванні. */
+    /** toString() базового телефону починається з Phone. */
     @Test
-    void counterGrowsWhenPhoneIsCopied() {
-        int before = Phone.getCount();
-        new Phone(phone);
-        assertEquals(before + 1, Phone.getCount());
-    }
-
-    /** Лічильник не змінюється, якщо конструктор кинув виняток. */
-    @Test
-    void counterIsNotChangedWhenConstructorFails() {
-        int before = Phone.getCount();
-        assertThrows(IllegalArgumentException.class,
-                () -> new Phone("", "X", 2024, 128, 1.0, PhoneColor.BLACK, 6.0));
-        assertEquals(before, Phone.getCount());
+    void toStringStartsWithPhone() {
+        assertTrue(phone.toString().startsWith("Phone{"));
     }
 }
